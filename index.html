@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Number Lab — Ratio, Proportion & Percentages Review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- MathJax for LaTeX rendering -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+:root{
+  --bg:#0f1226;
+  --panel:#171a35;
+  --panel-2:#1f2347;
+  --ink:#e8ecff;
+  --ink-dim:#9aa3d1;
+  --accent:#ff5cae;       /* hot pink */
+  --accent-2:#4ee1ff;     /* cyan */
+  --accent-3:#ffd166;     /* amber */
+  --good:#5cf7a4;
+  --bad:#ff6b6b;
+  --line:rgba(255,255,255,.08);
+  --shadow:0 12px 40px rgba(0,0,0,.35);
+  --radius:16px;
+  --mono:'JetBrains Mono', ui-monospace, monospace;
+  --sans:'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 10% -10%, #2a1c55 0%, transparent 60%),
+                                          radial-gradient(900px 600px at 100% 100%, #10344a 0%, transparent 55%),
+                                          var(--bg); color:var(--ink); font-family:var(--sans); min-height:100vh;}
+body{padding:24px; padding-bottom:120px}
+.wrap{max-width:1100px;margin:0 auto}
+
+/* ===== Header ===== */
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.brand .logo{width:44px;height:44px;border-radius:12px;
+  background:conic-gradient(from 180deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+  display:grid;place-items:center;font-weight:800;color:#0b0d1e; box-shadow:var(--shadow)}
+.brand h1{font-size:26px;margin:0;letter-spacing:.2px}
+.brand small{color:var(--ink-dim); display:block; margin-top:2px}
+
+/* ===== Cards ===== */
+.card{background:linear-gradient(180deg, var(--panel), var(--panel-2));
+  border:1px solid var(--line); border-radius:var(--radius); padding:22px;
+  box-shadow:var(--shadow); margin-top:18px;}
+.card h2{margin:0 0 6px; font-size:20px}
+.card p{color:var(--ink-dim); margin:6px 0 14px; line-height:1.55}
+
+/* ===== Inputs ===== */
+label{display:block; font-weight:600; margin:12px 0 6px; color:var(--ink)}
+input[type=text], input[type=email], select, textarea{
+  width:100%; padding:12px 14px; border-radius:12px;
+  border:1px solid var(--line); background:#0e1130; color:var(--ink); font-size:15px;
+  font-family:var(--sans); outline:none; transition:border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus, textarea:focus{ border-color:var(--accent-2); box-shadow:0 0 0 3px rgba(78,225,255,.15) }
+.row{display:grid; gap:12px}
+.row.two{grid-template-columns:1fr 1fr}
+@media (max-width:700px){ .row.two{grid-template-columns:1fr} }
+
+/* ===== Buttons ===== */
+.btn{cursor:pointer; border:none; border-radius:12px; padding:12px 18px; font-weight:700;
+  font-family:var(--sans); font-size:15px; transition:transform .08s ease, filter .15s ease;
+  box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(90deg, var(--accent), #ff8fbf); color:#1a0620}
+.btn.ghost{background:#1a1f45; color:var(--ink); border:1px solid var(--line)}
+.btn.cyan{background:linear-gradient(90deg, var(--accent-2), #a1f4ff); color:#003040}
+.btn.amber{background:linear-gradient(90deg, var(--accent-3), #ffe9a3); color:#3a2a00}
+.btn.small{padding:8px 12px; font-size:13px; border-radius:10px}
+.btn:hover{filter:brightness(1.05)}
+.btn[disabled]{opacity:.55; cursor:not-allowed}
+
+/* ===== HUD ===== */
+.hud{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:6px 0 8px}
+@media (max-width:800px){ .hud{grid-template-columns:repeat(2,1fr)} }
+.hud .chip{background:#0e1130; border:1px solid var(--line); border-radius:12px;
+  padding:10px 12px; display:flex; align-items:center; gap:10px}
+.hud .chip .k{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-dim)}
+.hud .chip .v{font-family:var(--mono); font-size:18px; font-weight:700}
+
+.progress-outer{height:10px; background:#0b0e26; border:1px solid var(--line);
+  border-radius:999px; overflow:hidden; margin:14px 0 6px}
+.progress-inner{height:100%; width:0%;
+  background:linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+  transition:width .3s ease}
+
+/* ===== Question ===== */
+.qhead{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.pill{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:.02em}
+.pill.warm{background:rgba(78,225,255,.12); color:#5aeaff; border:1px solid rgba(78,225,255,.3)}
+.pill.core{background:rgba(255,209,102,.12); color:var(--accent-3); border:1px solid rgba(255,209,102,.3)}
+.pill.chal{background:rgba(255,92,174,.12); color:var(--accent); border:1px solid rgba(255,92,174,.3)}
+.pill.type{background:#232858; color:var(--ink-dim); border:1px solid var(--line)}
+.qbody{font-size:18px; line-height:1.6; margin:8px 0 12px}
+.mc{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px}
+@media (max-width:640px){ .mc{grid-template-columns:1fr} }
+.opt{cursor:pointer; padding:12px 14px; border-radius:12px; background:#0e1130;
+  border:1px solid var(--line); font-size:15px; display:flex; align-items:center; gap:10px;
+  transition:transform .08s, border-color .15s, background .15s}
+.opt:hover{border-color:var(--accent-2)}
+.opt.selected{border-color:var(--accent); background:rgba(255,92,174,.10)}
+.opt .badge{width:24px; height:24px; border-radius:8px; background:#1c2050; display:grid; place-items:center; font-weight:700; font-size:13px; color:var(--ink-dim)}
+
+.preview{margin-top:6px; color:var(--ink-dim); font-size:14px}
+.preview .lbl{display:inline-block; margin-right:6px; text-transform:uppercase; letter-spacing:.1em; font-size:11px}
+.hint-hint{font-size:13px; color:var(--ink-dim); margin-top:4px}
+
+.qnav{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; justify-content:space-between}
+.qnav .left, .qnav .right{display:flex; gap:10px; flex-wrap:wrap}
+.flagbtn.on{background:linear-gradient(90deg, #ff9060, #ffd166); color:#3a1a00}
+
+/* ===== Grid of question dots ===== */
+.qgrid{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.qdot{width:28px; height:28px; border-radius:8px; display:grid; place-items:center;
+  font-size:12px; font-weight:700; background:#0e1130; border:1px solid var(--line); color:var(--ink-dim); cursor:pointer}
+.qdot.answered{background:#193b2f; color:#7bf3b6; border-color:rgba(92,247,164,.35)}
+.qdot.flagged{background:#3d2410; color:#ffc98a; border-color:rgba(255,209,102,.4)}
+.qdot.current{outline:2px solid var(--accent-2); outline-offset:2px}
+
+/* ===== Manipulatives dock ===== */
+.dock{position:fixed; right:20px; bottom:20px; display:flex; flex-direction:column; gap:10px; z-index:20}
+.dock button{width:52px; height:52px; border-radius:50%; border:1px solid var(--line);
+  background:#161a3a; color:var(--ink); font-size:22px; cursor:pointer; box-shadow:var(--shadow); transition:transform .08s}
+.dock button:hover{transform:translateY(-2px)}
+.tool-panel{position:fixed; right:88px; bottom:20px; width:340px; max-width:calc(100vw - 110px); background:var(--panel-2);
+  border:1px solid var(--line); border-radius:16px; padding:14px; box-shadow:var(--shadow); z-index:20; display:none}
+.tool-panel.show{display:block}
+.tool-panel h3{margin:0 0 10px; font-size:15px; display:flex; justify-content:space-between; align-items:center}
+.tool-panel h3 .x{cursor:pointer; color:var(--ink-dim)}
+
+/* Fraction bar */
+.bar-wrap{background:#0e1130; border:1px solid var(--line); border-radius:10px; padding:10px}
+.bar{display:flex; height:34px; margin:8px 0; border-radius:8px; overflow:hidden; border:1px solid var(--line)}
+.bar .cell{flex:1; border-right:1px solid rgba(0,0,0,.25); background:#242a5c; cursor:pointer; transition:background .1s}
+.bar .cell.on{background:linear-gradient(180deg, var(--accent), #ff92c5)}
+.bar .cell:last-child{border-right:none}
+.bar-controls{display:flex; gap:8px; align-items:center; font-size:13px; color:var(--ink-dim)}
+.bar-controls input{width:70px}
+
+/* Pizza */
+.pizza-wrap{display:flex; gap:12px; align-items:center}
+.pizza-wrap svg{background:#0e1130; border:1px solid var(--line); border-radius:10px}
+
+/* Number line */
+.nl-wrap{background:#0e1130; border:1px solid var(--line); border-radius:10px; padding:12px}
+.nl{position:relative; height:60px}
+.nl .track{position:absolute; left:8px; right:8px; top:30px; height:3px; background:#3a4082; border-radius:2px}
+.nl .tick{position:absolute; top:22px; width:2px; height:14px; background:var(--ink-dim)}
+.nl .lbl{position:absolute; top:38px; transform:translateX(-50%); font-size:11px; color:var(--ink-dim); font-family:var(--mono)}
+.nl .handle{position:absolute; top:18px; width:20px; height:20px; margin-left:-10px; border-radius:50%; background:var(--accent-2); border:2px solid #0b0d1e; cursor:grab}
+
+/* Calc */
+.calc{display:grid; grid-template-columns:repeat(4,1fr); gap:6px}
+.calc button{padding:12px 0; border-radius:10px; border:1px solid var(--line); background:#161a3a; color:var(--ink); cursor:pointer; font-family:var(--mono); font-size:15px}
+.calc button.op{background:#2a1f4d; color:var(--accent)}
+.calc button.eq{background:linear-gradient(90deg,var(--accent-2),#a1f4ff); color:#003040; grid-column:span 2}
+.calc .display{grid-column:span 4; background:#0e1130; border:1px solid var(--line); padding:10px; border-radius:10px; font-family:var(--mono); text-align:right; min-height:38px; font-size:18px; margin-bottom:6px}
+
+/* Scratch pad */
+.scratch textarea{min-height:120px; font-family:var(--mono); resize:vertical}
+
+/* ===== Results ===== */
+.big{font-size:56px; font-family:var(--mono); font-weight:800; margin:6px 0}
+.result-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:10px}
+@media (max-width:700px){ .result-grid{grid-template-columns:1fr 1fr} }
+.stat{background:#0e1130; border:1px solid var(--line); border-radius:12px; padding:12px}
+.stat .k{font-size:11px; letter-spacing:.12em; color:var(--ink-dim); text-transform:uppercase}
+.stat .v{font-size:22px; font-family:var(--mono); font-weight:700; margin-top:4px}
+
+.review .item{background:#0e1130; border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:10px}
+.review .item .top{display:flex; justify-content:space-between; gap:10px; margin-bottom:6px; align-items:center}
+.review .yes{color:var(--good); font-weight:700}
+.review .no{color:var(--bad); font-weight:700}
+
+/* Toast */
+.toast{position:fixed; left:50%; transform:translateX(-50%); bottom:30px; background:#0e1130; color:var(--ink);
+  padding:12px 18px; border-radius:14px; border:1px solid var(--line); z-index:50; box-shadow:var(--shadow); display:none; font-weight:600}
+.toast.good{border-color:rgba(92,247,164,.4)}
+.toast.bad{border-color:rgba(255,107,107,.4)}
+.toast.show{display:block; animation:pop .4s ease}
+@keyframes pop{ from{transform:translate(-50%, 20px); opacity:0} to{transform:translateX(-50%); opacity:1} }
+
+/* keyboard for common symbols */
+.symkeys{display:flex; gap:6px; margin-top:6px; flex-wrap:wrap}
+.symkeys button{background:#1c2050; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 10px; cursor:pointer; font-family:var(--mono); font-size:13px}
+
+/* hidden section */
+.hide{display:none !important}
+
+/* Header stats bar */
+.subhud{color:var(--ink-dim); font-size:13px; margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="logo">π</div>
+    <div>
+      <h1>The Number Lab</h1>
+      <small>Ratio · Proportion · Percentages — 30-question review</small>
+    </div>
+  </div>
+
+  <!-- ================= SIGN IN ================= -->
+  <div id="signin" class="card">
+    <h2>Sign in to start</h2>
+    <p>Your teacher will be sent your results automatically at the end. Nothing to install — just answer everything and hit submit.</p>
+    <div class="row two">
+      <div>
+        <label for="s_name">Full name</label>
+        <input id="s_name" type="text" placeholder="e.g. Alicia Ramkissoon" autocomplete="off">
+      </div>
+      <div>
+        <label for="s_class">Class / Form</label>
+        <input id="s_class" type="text" placeholder="e.g. Form 3B" autocomplete="off">
+      </div>
+    </div>
+    <div class="row two">
+      <div>
+        <label for="s_id">Student ID (optional)</label>
+        <input id="s_id" type="text" placeholder="e.g. THTI-2401" autocomplete="off">
+      </div>
+      <div>
+        <label for="s_email">Your email (optional — for your own copy)</label>
+        <input id="s_email" type="email" placeholder="you@example.com" autocomplete="off">
+      </div>
+    </div>
+    <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+      <button class="btn primary" id="startBtn">Enter the Lab →</button>
+      <span class="subhud">Time limit: <b id="preTime">25:00</b> · Questions: <b id="preCount">20</b></span>
+    </div>
+  </div>
+
+  <!-- ================= QUIZ ================= -->
+  <div id="quiz" class="card hide">
+    <div class="hud">
+      <div class="chip"><div><div class="k">Student</div><div class="v" id="hStudent">—</div></div></div>
+      <div class="chip"><div><div class="k">Question</div><div class="v"><span id="hQnum">1</span> / <span id="hQtot">20</span></div></div></div>
+      <div class="chip"><div><div class="k">Time left</div><div class="v" id="hTime">25:00</div></div></div>
+      <div class="chip"><div><div class="k">Streak</div><div class="v"><span id="hStreak">0</span> 🔥</div></div></div>
+    </div>
+    <div class="progress-outer"><div class="progress-inner" id="progInner"></div></div>
+    <div class="qgrid" id="qgrid"></div>
+
+    <div id="qhost" style="margin-top:18px"></div>
+
+    <div class="qnav">
+      <div class="left">
+        <button class="btn ghost" id="prevBtn">← Previous</button>
+        <button class="btn ghost flagbtn" id="flagBtn">🚩 Flag</button>
+      </div>
+      <div class="right">
+        <button class="btn cyan" id="nextBtn">Next →</button>
+        <button class="btn primary" id="submitBtn">Submit quiz ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RESULTS ================= -->
+  <div id="results" class="card hide">
+    <h2>You're done 🎉</h2>
+    <div class="big" id="rPct">—</div>
+    <div class="subhud" id="rMsg">—</div>
+    <div class="result-grid" style="margin-top:14px">
+      <div class="stat"><div class="k">Score</div><div class="v" id="rScore">—</div></div>
+      <div class="stat"><div class="k">Time used</div><div class="v" id="rTime">—</div></div>
+      <div class="stat"><div class="k">Longest streak</div><div class="v" id="rStreak">—</div></div>
+    </div>
+
+    <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap">
+      <button class="btn primary" id="emailBtn">📧 Send results to teacher</button>
+      <button class="btn ghost" id="mailtoBtn">Backup: open email app</button>
+      <button class="btn ghost" id="copyBtn">Copy results</button>
+    </div>
+    <div class="subhud" id="mailStatus" style="margin-top:8px"></div>
+
+    <h2 style="margin-top:22px">Review</h2>
+    <p>Correct answers shown alongside yours. Green = right, red = wrong.</p>
+    <div class="review" id="reviewHost"></div>
+  </div>
+</div>
+
+<!-- ================= MANIPULATIVES DOCK ================= -->
+<div class="dock" id="dock" style="display:none">
+  <button title="Fraction bar" data-tool="bar">▬</button>
+  <button title="Pizza" data-tool="pizza">🍕</button>
+  <button title="Number line" data-tool="nl">↔</button>
+  <button title="Calculator" data-tool="calc">🧮</button>
+  <button title="Scratch pad" data-tool="scratch">✏️</button>
+</div>
+
+<div class="tool-panel" id="tool-bar">
+  <h3>Fraction bar <span class="x" data-close>✕</span></h3>
+  <div class="bar-wrap">
+    <div class="bar-controls">Parts (denominator): <input type="number" id="barN" min="1" max="16" value="4"> · Shaded: <span id="barShaded" style="font-family:var(--mono);color:var(--ink)">0</span> = <span id="barFrac" style="font-family:var(--mono);color:var(--accent-2)">0/4</span> = <span id="barDec" style="font-family:var(--mono);color:var(--accent-3)">0</span></div>
+    <div class="bar" id="barEl"></div>
+  </div>
+</div>
+<div class="tool-panel" id="tool-pizza">
+  <h3>Pizza slicer <span class="x" data-close>✕</span></h3>
+  <div class="bar-controls">Slices: <input type="number" id="pizN" min="1" max="12" value="8"> · <span id="pizInfo" style="font-family:var(--mono);color:var(--accent-2)">0/8</span></div>
+  <div class="pizza-wrap" style="margin-top:10px; justify-content:center"><svg id="pizSvg" width="240" height="240" viewBox="-110 -110 220 220"></svg></div>
+</div>
+<div class="tool-panel" id="tool-nl">
+  <h3>Number line 0 → 1 <span class="x" data-close>✕</span></h3>
+  <div class="nl-wrap">
+    <div class="nl" id="nlEl">
+      <div class="track"></div>
+      <div class="handle" id="nlHandle" style="left:8px"></div>
+    </div>
+    <div style="font-family:var(--mono); color:var(--ink-dim); font-size:13px; margin-top:6px">
+      value = <span id="nlVal" style="color:var(--accent-2)">0.00</span> · nearest 1/12 = <span id="nlFrac" style="color:var(--accent-3)">0/12</span>
+    </div>
+  </div>
+</div>
+<div class="tool-panel" id="tool-calc">
+  <h3>Calculator <span class="x" data-close>✕</span></h3>
+  <div class="calc">
+    <div class="display" id="calcDisp">0</div>
+    <button data-k="C">C</button><button data-k="(">(</button><button data-k=")">)</button><button data-k="/" class="op">÷</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="*" class="op">×</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="-" class="op">−</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="+" class="op">+</button>
+    <button data-k="0">0</button><button data-k=".">.</button><button data-k="=" class="eq">=</button>
+  </div>
+</div>
+<div class="tool-panel" id="tool-scratch">
+  <h3>Scratch pad <span class="x" data-close>✕</span></h3>
+  <div class="scratch"><textarea id="scratchArea" placeholder="Work things out here — this is not scored, not shared."></textarea></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   EDITABLE QUESTION BANK
+   Each question has:
+     id       – unique short id
+     type     – 'mc' | 'fill' | 'sa'
+     level    – 'warm' | 'core' | 'chal'    (⚡ / 🔧 / 🧠)
+     prompt   – shown to student; may contain $..$ LaTeX
+     options  – (mc only) array of {label, value}  (value used for scoring)
+     answer   – authoritative answer (see checker rules below)
+     tolerance– optional numeric tolerance for decimals (default 0.005)
+     hint     – shown to student under the input (short)
+     explain  – shown in the review at the end
+
+   HOW ANSWERS ARE CHECKED:
+     mc  – value must match `answer` exactly (case-insensitive)
+     fill/sa – answer is normalised into a number OR a list of numbers.
+       "3/4", "3 1/4", "29/8", "0.75", "50%", "0.4..." (repeating) all work.
+       For "list" answers (ordering questions) give a comma-separated string.
+   ========================================================================== */
+
+const QUESTIONS = [
+  { id:'r1', type:'mc', level:'warm',
+    prompt:'Simplify the ratio $18 : 24$.',
+    options:[
+      {label:'$3:4$', value:'3:4'},
+      {label:'$2:3$', value:'2:3'},
+      {label:'$4:3$', value:'4:3'},
+      {label:'$6:8$', value:'6:8'}
+    ],
+    answer:'3:4',
+    explain:'HCF of 18 and 24 is 6. $18\\div6=3,\\ 24\\div6=4$.' },
+
+  { id:'r2', type:'mc', level:'warm',
+    prompt:'Simplify the ratio $21 : 35$.',
+    options:[
+      {label:'$3:5$', value:'3:5'},
+      {label:'$5:3$', value:'5:3'},
+      {label:'$21:35$', value:'21:35'},
+      {label:'$7:5$', value:'7:5'}
+    ],
+    answer:'3:5',
+    explain:'HCF of 21 and 35 is 7. $21\\div7=3,\\ 35\\div7=5$.' },
+
+  { id:'r3', type:'mc', level:'warm',
+    prompt:'In the ratio $3 : 7$, the total number of parts is:',
+    options:[
+      {label:'$10$', value:'10'},
+      {label:'$21$', value:'21'},
+      {label:'$4$', value:'4'},
+      {label:'$3$', value:'3'}
+    ],
+    answer:'10',
+    explain:'Add the parts: $3 + 7 = 10$.' },
+
+  { id:'r4', type:'mc', level:'core',
+    prompt:'Share $\\$240$ in the ratio $3 : 5$. The larger share is:',
+    options:[
+      {label:'$\\$90$', value:'$90'},
+      {label:'$\\$150$', value:'$150'},
+      {label:'$\\$120$', value:'$120'},
+      {label:'$\\$180$', value:'$180'}
+    ],
+    answer:'$150',
+    explain:'Total parts $=8$. One part $=240\\div8=30$. Larger share $=5\\times30=150$.' },
+
+  { id:'r5', type:'mc', level:'core',
+    prompt:'Write $500\\text{ mL} : 2\\text{ L}$ in its simplest form.',
+    options:[
+      {label:'$1:4$', value:'1:4'},
+      {label:'$5:2$', value:'5:2'},
+      {label:'$1:400$', value:'1:400'},
+      {label:'$1:5$', value:'1:5'}
+    ],
+    answer:'1:4',
+    explain:'$2\\text{ L}=2000\\text{ mL}$, so $500:2000=1:4$.' },
+
+  { id:'r6', type:'mc', level:'warm',
+    prompt:'A train travels $300\\text{ km}$ in $4$ hours. Its average speed is:',
+    options:[
+      {label:'$75$ km/h', value:'75'},
+      {label:'$1200$ km/h', value:'1200'},
+      {label:'$300$ km/h', value:'300'},
+      {label:'$60$ km/h', value:'60'}
+    ],
+    answer:'75',
+    explain:'Speed $=$ distance $\\div$ time $=300\\div4=75\\text{ km/h}$.' },
+
+  { id:'r7', type:'mc', level:'core',
+    prompt:'$5$ pens cost $\\$12$. What do $8$ pens cost (same rate)?',
+    options:[
+      {label:'$\\$19.20$', value:'19.20'},
+      {label:'$\\$20$', value:'20'},
+      {label:'$\\$60$', value:'60'},
+      {label:'$\\$7.50$', value:'7.50'}
+    ],
+    answer:'19.20',
+    explain:'One pen $=12\\div5=\\$2.40$. Eight pens $=8\\times 2.40=\\$19.20$.' },
+
+  { id:'r8', type:'mc', level:'chal',
+    prompt:'$6$ painters take $10$ days to finish a job. Working at the same rate, how long would $3$ painters take?',
+    options:[
+      {label:'$20$ days', value:'20'},
+      {label:'$5$ days', value:'5'},
+      {label:'$30$ days', value:'30'},
+      {label:'$15$ days', value:'15'}
+    ],
+    answer:'20',
+    explain:'Inverse proportion. Work $=6\\times10=60$ painter-days. With 3 painters: $60\\div3=20$ days.' },
+
+  { id:'r9', type:'mc', level:'core',
+    prompt:'Divide $\\$360$ in the ratio $2:3:4$.',
+    options:[
+      {label:'$\\$80, \\$120, \\$160$', value:'80,120,160'},
+      {label:'$\\$60, \\$120, \\$180$', value:'60,120,180'},
+      {label:'$\\$90, \\$120, \\$150$', value:'90,120,150'},
+      {label:'$\\$40, \\$120, \\$200$', value:'40,120,200'}
+    ],
+    answer:'80,120,160',
+    explain:'Total parts $=9$. One part $=360\\div9=40$. Shares: $80, 120, 160$.' },
+
+  { id:'r10', type:'mc', level:'core',
+    prompt:'Simplify $750\\text{ g} : 1.5\\text{ kg}$.',
+    options:[
+      {label:'$1:2$', value:'1:2'},
+      {label:'$2:1$', value:'2:1'},
+      {label:'$1:20$', value:'1:20'},
+      {label:'$5:1$', value:'5:1'}
+    ],
+    answer:'1:2',
+    explain:'$1.5\\text{ kg}=1500\\text{ g}$. So $750:1500=1:2$.' },
+
+  { id:'r11', type:'mc', level:'warm',
+    prompt:'If $4\\text{ kg}$ of flour costs $\\$18$, how much does $1\\text{ kg}$ cost?',
+    options:[
+      {label:'$\\$4.50$', value:'4.50'},
+      {label:'$\\$22$', value:'22'},
+      {label:'$\\$72$', value:'72'},
+      {label:'$\\$14$', value:'14'}
+    ],
+    answer:'4.50',
+    explain:'Divide: $18\\div4=\\$4.50$ per kg.' },
+
+  { id:'r12', type:'mc', level:'core',
+    prompt:'A recipe uses $3$ cups of flour to make $2$ cakes. How many cups are needed for $10$ cakes?',
+    options:[
+      {label:'$15$ cups', value:'15'},
+      {label:'$20$ cups', value:'20'},
+      {label:'$30$ cups', value:'30'},
+      {label:'$6$ cups', value:'6'}
+    ],
+    answer:'15',
+    explain:'Per cake: $3\\div2=1.5$ cups. For $10$: $1.5\\times10=15$ cups.' },
+
+  { id:'r13', type:'mc', level:'chal',
+    prompt:'$12$ workers can build a wall in $8$ hours. How long would $16$ workers take at the same rate?',
+    options:[
+      {label:'$6$ hours', value:'6'},
+      {label:'$4$ hours', value:'4'},
+      {label:'$10$ hours', value:'10'},
+      {label:'$12$ hours', value:'12'}
+    ],
+    answer:'6',
+    explain:'Inverse proportion. Work $=12\\times8=96$ worker-hours. $96\\div16=6$ hours.' },
+
+  { id:'r14', type:'mc', level:'core',
+    prompt:'The ratio of boys to girls in a class is $5:7$. If there are $15$ boys, how many girls are there?',
+    options:[
+      {label:'$21$', value:'21'},
+      {label:'$10$', value:'10'},
+      {label:'$17$', value:'17'},
+      {label:'$25$', value:'25'}
+    ],
+    answer:'21',
+    explain:'$15$ boys $=3\\times5$, so scale factor is $3$. Girls $=3\\times7=21$.' },
+
+  { id:'r15', type:'mc', level:'core',
+    prompt:'A map scale is $1\\text{ cm} : 5\\text{ km}$. How far apart in reality are two towns that are $8\\text{ cm}$ apart on the map?',
+    options:[
+      {label:'$40$ km', value:'40'},
+      {label:'$8$ km', value:'8'},
+      {label:'$13$ km', value:'13'},
+      {label:'$1.6$ km', value:'1.6'}
+    ],
+    answer:'40',
+    explain:'Each cm represents $5\\text{ km}$. So $8\\times5=40\\text{ km}$.' },
+
+  { id:'r16', type:'mc', level:'warm',
+    prompt:'$30\\%$ of $200 =$',
+    options:[
+      {label:'$60$', value:'60'},
+      {label:'$6$', value:'6'},
+      {label:'$600$', value:'600'},
+      {label:'$30$', value:'30'}
+    ],
+    answer:'60',
+    explain:'$0.30\\times200=60$.' },
+
+  { id:'r17', type:'mc', level:'core',
+    prompt:'Express $21$ out of $28$ as a percentage.',
+    options:[
+      {label:'$75\\%$', value:'75%'},
+      {label:'$21\\%$', value:'21%'},
+      {label:'$28\\%$', value:'28%'},
+      {label:'$133\\%$', value:'133%'}
+    ],
+    answer:'75%',
+    explain:'$\\dfrac{21}{28}=\\dfrac{3}{4}=75\\%$.' },
+
+  { id:'r18', type:'mc', level:'chal',
+    prompt:'$40\\%$ of a number is $32$. The number is:',
+    options:[
+      {label:'$80$', value:'80'},
+      {label:'$12.8$', value:'12.8'},
+      {label:'$128$', value:'128'},
+      {label:'$72$', value:'72'}
+    ],
+    answer:'80',
+    explain:'$40\\%=0.4$. Number $=32\\div0.4=80$.' },
+
+  { id:'r19', type:'mc', level:'core',
+    prompt:'A price rises from $\\$80$ to $\\$100$. The percent increase is:',
+    options:[
+      {label:'$25\\%$', value:'25%'},
+      {label:'$20\\%$', value:'20%'},
+      {label:'$125\\%$', value:'125%'},
+      {label:'$100\\%$', value:'100%'}
+    ],
+    answer:'25%',
+    explain:'Increase $=20$. Percent $=\\dfrac{20}{80}\\times100\\%=25\\%$.' },
+
+  { id:'r20', type:'mc', level:'core',
+    prompt:'Increase $\\$120$ by $15\\%$.',
+    options:[
+      {label:'$\\$138$', value:'138'},
+      {label:'$\\$18$', value:'18'},
+      {label:'$\\$135$', value:'135'},
+      {label:'$\\$102$', value:'102'}
+    ],
+    answer:'138',
+    explain:'$120\\times1.15=138$. (Or: $120+0.15\\times120=120+18=138$.)' },
+
+  { id:'r21', type:'mc', level:'core',
+    prompt:'An item costs $\\$80$ and sells for $\\$100$. The profit percent is:',
+    options:[
+      {label:'$25\\%$', value:'25%'},
+      {label:'$20\\%$', value:'20%'},
+      {label:'$100\\%$', value:'100%'},
+      {label:'$80\\%$', value:'80%'}
+    ],
+    answer:'25%',
+    explain:'Profit $=20$. Profit $\\%=\\dfrac{\\text{profit}}{\\text{cost}}\\times100\\%=\\dfrac{20}{80}\\times100\\%=25\\%$.' },
+
+  { id:'r22', type:'mc', level:'chal',
+    prompt:'A jacket sells for $\\$255$ after a $15\\%$ discount. The original price was:',
+    options:[
+      {label:'$\\$300$', value:'300'},
+      {label:'$\\$270$', value:'270'},
+      {label:'$\\$293.25$', value:'293.25'},
+      {label:'$\\$272$', value:'272'}
+    ],
+    answer:'300',
+    explain:'Sale price $=85\\%$ of original. Original $=255\\div0.85=300$.' },
+
+  { id:'r23', type:'mc', level:'core',
+    prompt:'A salesperson earns $6\\%$ commission on $\\$4{,}500$ of sales. The commission is:',
+    options:[
+      {label:'$\\$270$', value:'270'},
+      {label:'$\\$27$', value:'27'},
+      {label:'$\\$750$', value:'750'},
+      {label:'$\\$75$', value:'75'}
+    ],
+    answer:'270',
+    explain:'$0.06\\times4500=270$.' },
+
+  { id:'r24', type:'mc', level:'core',
+    prompt:'Decrease $\\$200$ by $20\\%$.',
+    options:[
+      {label:'$\\$160$', value:'160'},
+      {label:'$\\$180$', value:'180'},
+      {label:'$\\$40$', value:'40'},
+      {label:'$\\$240$', value:'240'}
+    ],
+    answer:'160',
+    explain:'$200\\times0.80=160$. (Or: $200-0.20\\times200=200-40=160$.)' },
+
+  { id:'r25', type:'mc', level:'warm',
+    prompt:'Change $\\dfrac{3}{8}$ to a percentage.',
+    options:[
+      {label:'$37.5\\%$', value:'37.5%'},
+      {label:'$3.8\\%$', value:'3.8%'},
+      {label:'$38\\%$', value:'38%'},
+      {label:'$62.5\\%$', value:'62.5%'}
+    ],
+    answer:'37.5%',
+    explain:'$3\\div8=0.375=37.5\\%$.' },
+
+  { id:'r26', type:'mc', level:'core',
+    prompt:'What is $12.5\\%$ of $640$?',
+    options:[
+      {label:'$80$', value:'80'},
+      {label:'$12.5$', value:'12.5'},
+      {label:'$800$', value:'800'},
+      {label:'$128$', value:'128'}
+    ],
+    answer:'80',
+    explain:'$12.5\\%=\\dfrac{1}{8}$. So $640\\div8=80$.' },
+
+  { id:'r27', type:'mc', level:'chal',
+    prompt:'A car depreciates from $\\$18{,}000$ to $\\$14{,}400$. The percent decrease is:',
+    options:[
+      {label:'$20\\%$', value:'20%'},
+      {label:'$25\\%$', value:'25%'},
+      {label:'$80\\%$', value:'80%'},
+      {label:'$3.6\\%$', value:'3.6%'}
+    ],
+    answer:'20%',
+    explain:'Decrease $=3600$. Percent $=\\dfrac{3600}{18000}\\times100\\%=20\\%$.' },
+
+  { id:'r28', type:'mc', level:'core',
+    prompt:'A phone bill is $\\$85$ before $5\\%$ tax. The total after tax is:',
+    options:[
+      {label:'$\\$89.25$', value:'89.25'},
+      {label:'$\\$85.05$', value:'85.05'},
+      {label:'$\\$4.25$', value:'4.25'},
+      {label:'$\\$90.25$', value:'90.25'}
+    ],
+    answer:'89.25',
+    explain:'$85\\times1.05=89.25$.' },
+
+  { id:'r29', type:'mc', level:'warm',
+    prompt:'Sales tax is $8\\%$. If an item costs $\\$54$ before tax, the tax paid is:',
+    options:[
+      {label:'$\\$4.32$', value:'4.32'},
+      {label:'$\\$6.48$', value:'6.48'},
+      {label:'$\\$50$', value:'50'},
+      {label:'$\\$8$', value:'8'}
+    ],
+    answer:'4.32',
+    explain:'$0.08\\times54=4.32$.' },
+
+  { id:'r30', type:'mc', level:'chal',
+    prompt:'A shopkeeper buys an item for $\\$75$ and sells it at a loss of $20\\%$. The selling price is:',
+    options:[
+      {label:'$\\$60$', value:'60'},
+      {label:'$\\$90$', value:'90'},
+      {label:'$\\$55$', value:'55'},
+      {label:'$\\$15$', value:'15'}
+    ],
+    answer:'60',
+    explain:'Selling price $=80\\%$ of cost $=75\\times0.80=\\$60$.' }
+];
+
+const CONFIG = {
+  timeLimitSec: 40 * 60,   // 25 minutes
+
+  // ==========================================================================
+  // 👇 EMAIL DELIVERY — paste your Web3Forms access key between the quotes.
+  //    Get one free in 30 seconds at:  https://web3forms.com/
+  //    Sign up with mrtatwellhtmls@gmail.com (personal Gmail arrives most
+  //    reliably); the other two addresses receive via CC below.
+  // ==========================================================================
+  web3formsAccessKey: '27173ed8-799a-467d-8308-a0496868637a',
+
+  // First address is the primary recipient; the rest receive a CC.
+  teacherEmails: [
+    'mrtatwellhtmls@gmail.com',
+    'timothy.atwell@thti.edu.tt',
+    'mrtatwell@gmail.com'
+  ]
+};
+
+/* ======================= STATE ======================= */
+const state = {
+  student:{name:'', klass:'', id:'', email:''},
+  idx:0,
+  answers:{},              // id -> raw string / mc value
+  flags:{},                // id -> true
+  startedAt:null,
+  timerHandle:null,
+  submitted:false,
+  streak:0,
+  bestStreak:0,
+  tabSwitches:0
+};
+
+/* ======================= UTIL ======================= */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a || 1; }
+
+/** parse a single value string into a Number, understanding fractions, mixed numbers, percent, repeating
+ *  If expectPercent is true, a trailing % is treated as decorative (so "35" and "35%" both -> 35).
+ */
+function toNumber(str, expectPercent){
+  if(str==null) return NaN;
+  let s = String(str).trim().replace(/\s+/g,' ');
+  if(!s) return NaN;
+  // strip trailing percent
+  let pct = false;
+  if(s.endsWith('%')){ pct = true; s = s.slice(0,-1).trim(); }
+  // repeating decimals "0.4..." or "0.4444..." or "0.\overline{4}" typed as 0.4rep or 0.4r
+  // Accept forms like "0.4..." or "0.4r"
+  if(/\.\.\.$/.test(s)){ // e.g. 0.4444...
+    const core = s.slice(0,-3);
+    if(/^\d*\.\d+$/.test(core)){
+      // treat trailing digit as repeating
+      const parts = core.split('.');
+      const dec = parts[1];
+      const rep = dec[dec.length-1];
+      // build repeating value: integer + non-repeat + rep/9 * 10^-len
+      const nonRepLen = dec.length-1;
+      const nonRep = dec.slice(0, nonRepLen);
+      const whole = parseInt(parts[0]||'0',10);
+      const nonRepVal = nonRep ? parseInt(nonRep,10)/Math.pow(10,nonRepLen) : 0;
+      const repVal = parseInt(rep,10)/9 / Math.pow(10,nonRepLen);
+      const v = whole + nonRepVal + repVal;
+      return (pct && !expectPercent) ? v/100 : v;
+    }
+  }
+  // mixed number: "3 1/4"
+  let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if(m){
+    const w = parseInt(m[1],10);
+    const n = parseInt(m[2],10);
+    const d = parseInt(m[3],10);
+    if(d===0) return NaN;
+    const v = (w<0? -1:1) * (Math.abs(w) + n/d);
+    return (pct && !expectPercent) ? v/100 : v;
+  }
+  // simple fraction
+  m = s.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
+  if(m){
+    const n = parseInt(m[1],10);
+    const d = parseInt(m[2],10);
+    if(d===0) return NaN;
+    const v = n/d;
+    return (pct && !expectPercent) ? v/100 : v;
+  }
+  // plain number — allow ".5" as well as "0.5" and "5" and "5."
+  if(/^-?(\d+\.?\d*|\.\d+)$/.test(s)){
+    const v = parseFloat(s);
+    return (pct && !expectPercent) ? v/100 : v;
+  }
+  return NaN;
+}
+
+/** parse whole answer string, possibly a list of values */
+function parseAnswer(str, expectPercent){
+  if(str==null) return null;
+  const parts = String(str).split(',').map(x=>x.trim()).filter(Boolean);
+  if(parts.length===0) return null;
+  return parts.map(x => toNumber(x, expectPercent));
+}
+
+/** get numerator/denominator for simplest-form check; supports "a/b" or "a b/c" */
+function fractionParts(str){
+  const s = String(str).trim();
+  let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if(m){ const w=+m[1], n=+m[2], d=+m[3]; return { num: (Math.abs(w)*d + n)*(w<0?-1:1), den:d }; }
+  m = s.match(/^(-?\d+)\s*\/\s*(\d+)$/);
+  if(m){ return { num:+m[1], den:+m[2] }; }
+  return null;
+}
+function isSimplestForm(str){
+  const fp = fractionParts(str);
+  if(!fp) return true; // no fraction typed -> not this rule
+  return gcd(fp.num, fp.den) === 1;
+}
+
+/** render text->LaTeX preview */
+function previewLatex(str){
+  if(!str) return '';
+  const parts = String(str).split(',').map(s=>s.trim()).filter(Boolean);
+  const out = parts.map(s=>{
+    // percent
+    if(/%$/.test(s)) return s.slice(0,-1).trim() + '\\%';
+    // mixed
+    let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if(m) return `${m[1]}\\tfrac{${m[2]}}{${m[3]}}`;
+    // fraction
+    m = s.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
+    if(m) return `\\tfrac{${m[1]}}{${m[2]}}`;
+    return s;
+  }).join(',\\ ');
+  return `$${out}$`;
+}
+
+function fmtTime(s){
+  s = Math.max(0, Math.floor(s));
+  const m = Math.floor(s/60);
+  const r = s%60;
+  return `${m}:${String(r).padStart(2,'0')}`;
+}
+function typeset(el){ if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise(el?[el]:undefined); } }
+function toast(msg, cls){
+  const t = $('#toast'); t.textContent = msg;
+  t.classList.remove('good','bad'); if(cls) t.classList.add(cls);
+  t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1400);
+}
+
+/* ======================= FLOW ======================= */
+$('#preTime').textContent = fmtTime(CONFIG.timeLimitSec);
+$('#preCount').textContent = QUESTIONS.length;
+
+$('#startBtn').addEventListener('click', ()=>{
+  const name = $('#s_name').value.trim();
+  const klass = $('#s_class').value.trim();
+  if(!name){ toast('Please enter your name', 'bad'); $('#s_name').focus(); return; }
+  if(!klass){ toast('Please enter your class', 'bad'); $('#s_class').focus(); return; }
+  state.student = { name, klass, id: $('#s_id').value.trim(), email: $('#s_email').value.trim() };
+  $('#hStudent').textContent = name;
+  $('#hQtot').textContent = QUESTIONS.length;
+  $('#signin').classList.add('hide');
+  $('#quiz').classList.remove('hide');
+  $('#dock').style.display='flex';
+  state.startedAt = Date.now();
+  startTimer();
+  renderGrid();
+  render();
+});
+
+function startTimer(){
+  updateTimer();
+  state.timerHandle = setInterval(updateTimer, 1000);
+}
+function updateTimer(){
+  const elapsed = (Date.now()-state.startedAt)/1000;
+  const left = CONFIG.timeLimitSec - elapsed;
+  $('#hTime').textContent = fmtTime(left);
+  if(left<=0){ clearInterval(state.timerHandle); toast('Time up — submitting…','bad'); submitQuiz(); }
+}
+
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden && !state.submitted && state.startedAt){ state.tabSwitches++; }
+});
+
+/* ======================= RENDER ======================= */
+function renderGrid(){
+  const g = $('#qgrid'); g.innerHTML = '';
+  QUESTIONS.forEach((q, i)=>{
+    const d = document.createElement('div');
+    d.className='qdot'; d.textContent=(i+1); d.title=q.id;
+    d.addEventListener('click', ()=>{ state.idx=i; render(); });
+    g.appendChild(d);
+  });
+  updateGrid();
+}
+function updateGrid(){
+  $$('#qgrid .qdot').forEach((d,i)=>{
+    d.classList.remove('current','answered','flagged');
+    const q = QUESTIONS[i];
+    if(state.answers[q.id]!=null && state.answers[q.id]!=='') d.classList.add('answered');
+    if(state.flags[q.id]) d.classList.add('flagged');
+    if(i===state.idx) d.classList.add('current');
+  });
+}
+
+function render(){
+  const q = QUESTIONS[state.idx];
+  const levelPill = q.level==='warm'?'<span class="pill warm">⚡ Warm-up</span>':q.level==='core'?'<span class="pill core">🔧 Core</span>':'<span class="pill chal">🧠 Challenge</span>';
+  const typePill = q.type==='mc'?'<span class="pill type">Multiple choice</span>':q.type==='fill'?'<span class="pill type">Fill in</span>':'<span class="pill type">Short answer</span>';
+
+  let body = '';
+  if(q.type==='mc'){
+    body += `<div class="mc">`;
+    q.options.forEach((o, i)=>{
+      const sel = state.answers[q.id]===o.value ? 'selected':'';
+      const letter = 'ABCD'[i];
+      body += `<div class="opt ${sel}" data-value="${o.value.replace(/"/g,'&quot;')}"><span class="badge">${letter}</span><span>${o.label}</span></div>`;
+    });
+    body += `</div>`;
+  } else {
+    const val = state.answers[q.id] || '';
+    body += `<label style="margin-top:8px">Your answer</label>`;
+    body += `<input id="ansInput" type="text" placeholder="${q.type==='sa'?'e.g. 37%, 3/8, 0.4':'Type your answer…'}" autocomplete="off" value="${val.replace(/"/g,'&quot;')}">`;
+    body += `<div class="symkeys">
+      <button data-sym="/">/</button>
+      <button data-sym="%">%</button>
+      <button data-sym=" ">space</button>
+      <button data-sym=".">.</button>
+      <button data-sym=",">,</button>
+      <button data-sym="clear">⌫ clear</button>
+    </div>`;
+    body += `<div class="preview"><span class="lbl">preview:</span> <span id="previewOut"></span></div>`;
+    if(q.hint) body += `<div class="hint-hint">💡 ${q.hint}</div>`;
+  }
+
+  $('#qhost').innerHTML = `
+    <div class="qhead">
+      <span class="pill" style="background:#0e1130;border:1px solid var(--line);color:var(--ink-dim)">Q${state.idx+1}</span>
+      ${levelPill}${typePill}
+    </div>
+    <div class="qbody">${q.prompt}</div>
+    ${body}
+  `;
+
+  $('#hQnum').textContent = (state.idx+1);
+  const answered = Object.values(state.answers).filter(v=>v!=null && v!=='').length;
+  $('#progInner').style.width = ((answered/QUESTIONS.length)*100)+'%';
+  $('#flagBtn').classList.toggle('on', !!state.flags[q.id]);
+
+  $('#prevBtn').disabled = state.idx===0;
+  $('#nextBtn').disabled = state.idx===QUESTIONS.length-1;
+
+  // wire up
+  if(q.type==='mc'){
+    $$('#qhost .opt').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        state.answers[q.id] = el.dataset.value;
+        $$('#qhost .opt').forEach(o=>o.classList.remove('selected'));
+        el.classList.add('selected');
+        updateGrid();
+      });
+    });
+  } else {
+    const input = $('#ansInput');
+    const doPreview = ()=>{ $('#previewOut').innerHTML = previewLatex(input.value); typeset($('#previewOut')); };
+    input.addEventListener('input', ()=>{ state.answers[q.id] = input.value; doPreview(); updateGrid(); });
+    doPreview();
+    $$('#qhost .symkeys button').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        if(btn.dataset.sym==='clear'){ input.value=''; }
+        else{ const p = input.selectionStart||input.value.length; input.value = input.value.slice(0,p)+btn.dataset.sym+input.value.slice(p); }
+        input.dispatchEvent(new Event('input'));
+        input.focus();
+      });
+    });
+    setTimeout(()=>input.focus(), 30);
+  }
+
+  updateGrid();
+  typeset($('#qhost'));
+}
+
+$('#prevBtn').addEventListener('click', ()=>{ if(state.idx>0){ state.idx--; render(); } });
+$('#nextBtn').addEventListener('click', ()=>{ if(state.idx<QUESTIONS.length-1){ state.idx++; render(); } });
+$('#flagBtn').addEventListener('click', ()=>{
+  const q = QUESTIONS[state.idx];
+  state.flags[q.id] = !state.flags[q.id];
+  $('#flagBtn').classList.toggle('on', !!state.flags[q.id]);
+  updateGrid();
+});
+document.addEventListener('keydown', e=>{
+  if($('#quiz').classList.contains('hide')) return;
+  if(e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA') return;
+  if(e.key==='ArrowRight') $('#nextBtn').click();
+  if(e.key==='ArrowLeft') $('#prevBtn').click();
+});
+
+/* ======================= SUBMIT / SCORE ======================= */
+$('#submitBtn').addEventListener('click', ()=>{
+  const unanswered = QUESTIONS.filter(q => state.answers[q.id]==null || state.answers[q.id]==='').length;
+  if(unanswered>0){
+    if(!confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+  }
+  submitQuiz();
+});
+
+function checkAnswer(q){
+  const raw = state.answers[q.id];
+  if(raw==null || raw==='') return { ok:false, reason:'blank', student:raw||'' };
+  if(q.type==='mc'){
+    return { ok: String(raw).toLowerCase() === String(q.answer).toLowerCase(), student: raw };
+  }
+  // fill / sa — per-element matching.
+  // For any element where the expected answer is a percentage (ends with %),
+  // the student's version of that element is accepted whether they typed the % or not,
+  // and equivalent decimal / fraction forms are also accepted.
+  const tol = q.tolerance ?? 0.005;
+  const studentParts  = String(raw).split(',').map(x=>x.trim()).filter(Boolean);
+  const expectedParts = String(q.answer).split(',').map(x=>x.trim()).filter(Boolean);
+  if(studentParts.length !== expectedParts.length){
+    return { ok:false, reason:'wrongcount', student:raw };
+  }
+  const matchesElement = (s, e) => {
+    const expIsPct = /%$/.test(e);
+    // First: natural interpretation on both sides.
+    const s1 = toNumber(s, false), e1 = toNumber(e, false);
+    if(!isNaN(s1) && !isNaN(e1) && Math.abs(s1 - e1) <= tol) return true;
+    // If expected is a percentage, also accept "bare number" typed without %.
+    if(expIsPct){
+      const s2 = toNumber(s, true), e2 = toNumber(e, true);
+      if(!isNaN(s2) && !isNaN(e2) && Math.abs(s2 - e2) <= tol) return true;
+    }
+    return false;
+  };
+  for(let i=0;i<expectedParts.length;i++){
+    if(!matchesElement(studentParts[i], expectedParts[i])){
+      return { ok:false, student:raw };
+    }
+  }
+  if(q.requireSimplest && !isSimplestForm(raw)) return { ok:false, reason:'notsimplest', student:raw };
+  return { ok:true, student:raw };
+}
+
+function submitQuiz(){
+  if(state.submitted) return;
+  state.submitted = true;
+  clearInterval(state.timerHandle);
+  const details = [];
+  let score = 0, streak=0, best=0;
+  QUESTIONS.forEach(q=>{
+    const r = checkAnswer(q);
+    if(r.ok){ score++; streak++; if(streak>best) best=streak; }
+    else{ streak=0; }
+    details.push({ id:q.id, prompt:q.prompt, student:r.student ?? '', correct:q.answer, ok:r.ok, reason:r.reason, explain:q.explain });
+  });
+  state.bestStreak = best;
+  const total = QUESTIONS.length;
+  const pct = Math.round((score/total)*100);
+  const elapsed = Math.floor((Date.now()-state.startedAt)/1000);
+  const timeStr = fmtTime(elapsed);
+  const flaggedCount = Object.values(state.flags).filter(Boolean).length;
+
+  // hide quiz, show results
+  $('#quiz').classList.add('hide');
+  $('#dock').style.display='none';
+  $$('.tool-panel').forEach(p=>p.classList.remove('show'));
+  $('#results').classList.remove('hide');
+  $('#rPct').textContent = pct+'%';
+  $('#rMsg').textContent = pct>=85 ? "Impressive — you know this cold." : pct>=70 ? "Solid work. Small gaps to close." : pct>=50 ? "You're on your way. Review the reds below." : "That was tough — review carefully and try the challenge questions again.";
+  $('#rScore').textContent = `${score} / ${total}`;
+  $('#rTime').textContent = timeStr;
+  $('#rStreak').textContent = best;
+
+  // review
+  const host = $('#reviewHost'); host.innerHTML='';
+  details.forEach((d, i)=>{
+    const item = document.createElement('div');
+    item.className='item';
+    item.innerHTML = `
+      <div class="top">
+        <div><b>Q${i+1}.</b> <span class="${d.ok?'yes':'no'}">${d.ok?'✓ Correct':'✗ Incorrect'}</span></div>
+      </div>
+      <div>${d.prompt}</div>
+      <div style="margin-top:6px; color:var(--ink-dim); font-size:14px">
+        Your answer: <b style="color:var(--ink)">${d.student===''?'(blank)':d.student}</b>
+        &nbsp;·&nbsp; Correct: <b style="color:var(--good)">${d.correct}</b>
+      </div>
+      <div style="margin-top:6px; font-size:14px">${d.explain||''}</div>
+    `;
+    host.appendChild(item);
+  });
+  typeset($('#reviewHost'));
+
+  // Prep submission payload for the Google Sheet / email backend.
+  const payload = {
+    student_name:   state.student.name,
+    student_class:  state.student.klass,
+    student_id:     state.student.id || '(none)',
+    student_email:  state.student.email || '(none)',
+    score:          `${score} / ${total}`,
+    percentage:     `${pct}%`,
+    time_used:      timeStr,
+    longest_streak: String(best),
+    flagged:        String(flaggedCount),
+    tab_switches:   String(state.tabSwitches),
+    breakdown:      details.map((d,i)=>`Q${i+1} ${d.ok?'✓':'✗'} — your: ${d.student||'(blank)'} | correct: ${d.correct}`).join('\n')
+  };
+  state.emailPayload = payload;
+
+  // auto-attempt send once
+  sendResults(true);
+}
+
+async function sendResults(silent){
+  const status = $('#mailStatus');
+  if(!CONFIG.web3formsAccessKey){
+    status.innerHTML = '⚠️ No email service key set. Ask your teacher to configure Web3Forms in the HTML. Use the backup buttons below.';
+    return;
+  }
+  status.textContent = 'Sending results…';
+  try{
+    const p = state.emailPayload;
+    const body = {
+      access_key: CONFIG.web3formsAccessKey,
+      subject:    '[FDP Quiz] ' + p.student_name + ' — ' + p.percentage + ' (' + p.score + ')',
+      from_name:  'FDP Quiz — ' + p.student_name,
+      email:      CONFIG.teacherEmails[0],   // reply-to shown in your inbox
+      cc:         CONFIG.teacherEmails.slice(1).join(','),
+      // Fields Web3Forms will render in the email body:
+      Student:        p.student_name,
+      Class:          p.student_class,
+      Student_ID:     p.student_id,
+      Student_email:  p.student_email,
+      Score:          p.score,
+      Percentage:     p.percentage,
+      Time_used:      p.time_used,
+      Longest_streak: p.longest_streak,
+      Flagged:        p.flagged,
+      Tab_switches:   p.tab_switches,
+      Breakdown:      p.breakdown
+    };
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers:{ 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body:   JSON.stringify(body)
+    });
+    const data = await res.json();
+    if(data && data.success){
+      status.innerHTML = '✅ Sent to your teacher.';
+    } else {
+      status.innerHTML = '⚠️ Email service replied: ' + (data && data.message ? data.message : 'unknown error') + '. Use a backup button below.';
+    }
+  }catch(err){
+    status.innerHTML = '⚠️ Could not reach the email service. Use a backup button below (open email app / copy results).';
+  }
+}
+$('#emailBtn').addEventListener('click', ()=>sendResults(false));
+
+function buildSubject(p){
+  return `[FDP Quiz] ${p.student_name} — ${p.percentage} (${p.score})`;
+}
+
+$('#mailtoBtn').addEventListener('click', ()=>{
+  const p = state.emailPayload;
+  const body =
+`Student: ${p.student_name}
+Class: ${p.student_class}
+Student ID: ${p.student_id}
+Email: ${p.student_email}
+
+Score: ${p.score}
+Percentage: ${p.percentage}
+Time used: ${p.time_used}
+Longest streak: ${p.longest_streak}
+Flagged: ${p.flagged}
+Tab switches: ${p.tab_switches}
+Submitted: ${new Date().toLocaleString()}
+
+--- Breakdown ---
+${p.breakdown}`;
+  const to = CONFIG.teacherEmails[0];
+  const cc = CONFIG.teacherEmails.slice(1).join(',');
+  const url = `mailto:${to}?cc=${cc}&subject=${encodeURIComponent(buildSubject(p))}&body=${encodeURIComponent(body)}`;
+  window.location.href = url;
+});
+
+$('#copyBtn').addEventListener('click', async ()=>{
+  const p = state.emailPayload;
+  const txt = `Subject: ${buildSubject(p)}\nTo: ${CONFIG.teacherEmails.join(', ')}\n\nStudent: ${p.student_name}\nClass: ${p.student_class}\nScore: ${p.score} (${p.percentage})\nTime: ${p.time_used}\n\nBreakdown:\n${p.breakdown}`;
+  try{ await navigator.clipboard.writeText(txt); toast('Copied to clipboard','good'); }catch{ toast('Copy failed','bad'); }
+});
+
+/* ======================= MANIPULATIVES ======================= */
+$$('#dock button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const id = 'tool-'+btn.dataset.tool;
+    $$('.tool-panel').forEach(p=> p.classList.toggle('show', p.id===id && !p.classList.contains('show')));
+    // ensure others hidden
+    $$('.tool-panel').forEach(p=>{ if(p.id!==id) p.classList.remove('show'); });
+  });
+});
+$$('.tool-panel [data-close]').forEach(x=>x.addEventListener('click', e=> e.target.closest('.tool-panel').classList.remove('show')));
+
+/* Fraction bar */
+function buildBar(){
+  const n = Math.max(1, Math.min(16, parseInt($('#barN').value)||4));
+  const el = $('#barEl'); el.innerHTML='';
+  for(let i=0;i<n;i++){
+    const c = document.createElement('div'); c.className='cell';
+    c.addEventListener('click', ()=>{ c.classList.toggle('on'); updBar(); });
+    el.appendChild(c);
+  }
+  updBar();
+}
+function updBar(){
+  const on = $$('#barEl .cell.on').length;
+  const n = $$('#barEl .cell').length;
+  const g = gcd(on,n);
+  $('#barShaded').textContent = on;
+  $('#barFrac').textContent = `${on}/${n}` + (g>1&&on>0?` = ${on/g}/${n/g}`:'');
+  $('#barDec').textContent = n? (on/n).toFixed(3): '0';
+}
+$('#barN').addEventListener('input', buildBar); buildBar();
+
+/* Pizza */
+function buildPizza(){
+  const n = Math.max(1, Math.min(12, parseInt($('#pizN').value)||8));
+  const svg = $('#pizSvg'); svg.innerHTML='';
+  const r = 100;
+  const step = (Math.PI*2)/n;
+  const eaten = new Set();
+  for(let i=0;i<n;i++){
+    const a0 = -Math.PI/2 + i*step;
+    const a1 = a0 + step;
+    const x0 = Math.cos(a0)*r, y0 = Math.sin(a0)*r;
+    const x1 = Math.cos(a1)*r, y1 = Math.sin(a1)*r;
+    const large = step>Math.PI?1:0;
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',`M0,0 L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 ${large} 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z`);
+    p.setAttribute('fill','#ffb347');
+    p.setAttribute('stroke','#3a2510');
+    p.setAttribute('stroke-width','1.5');
+    p.style.cursor='pointer';
+    p.addEventListener('click', ()=>{
+      if(eaten.has(i)){ eaten.delete(i); p.setAttribute('fill','#ffb347'); }
+      else{ eaten.add(i); p.setAttribute('fill','#3a2510'); }
+      $('#pizInfo').textContent = `${eaten.size}/${n} eaten`;
+    });
+    svg.appendChild(p);
+  }
+  $('#pizInfo').textContent = `0/${n} eaten`;
+}
+$('#pizN').addEventListener('input', buildPizza); buildPizza();
+
+/* Number line */
+(function(){
+  const h = $('#nlHandle');
+  const el = $('#nlEl');
+  let drag=false;
+  function update(clientX){
+    const rect = el.getBoundingClientRect();
+    let x = clientX - rect.left;
+    x = Math.max(8, Math.min(rect.width-8, x));
+    h.style.left = x+'px';
+    const val = (x-8)/(rect.width-16);
+    $('#nlVal').textContent = val.toFixed(2);
+    $('#nlFrac').textContent = Math.round(val*12) + '/12';
+  }
+  h.addEventListener('mousedown', ()=>{ drag=true; });
+  document.addEventListener('mouseup', ()=> drag=false);
+  document.addEventListener('mousemove', e=>{ if(drag) update(e.clientX); });
+  h.addEventListener('touchstart', ()=>{drag=true;});
+  document.addEventListener('touchend', ()=>drag=false);
+  document.addEventListener('touchmove', e=>{ if(drag && e.touches[0]) update(e.touches[0].clientX); });
+  // add ticks
+  const track = el.querySelector('.track');
+  for(let i=0;i<=4;i++){
+    const t = document.createElement('div'); t.className='tick';
+    const pct = (i/4)*100; t.style.left = `calc(8px + ${pct}% * (100% - 16px) / 100%)`;
+    // simpler positioning
+    t.style.left = `calc(${i/4*100}% - 1px)`;
+    el.appendChild(t);
+    const l = document.createElement('div'); l.className='lbl';
+    l.textContent = ['0','1/4','1/2','3/4','1'][i];
+    l.style.left = `calc(${i/4*100}%)`;
+    el.appendChild(l);
+  }
+})();
+
+/* Calculator */
+(function(){
+  let expr = '';
+  const disp = $('#calcDisp');
+  $$('#tool-calc .calc button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const k = b.dataset.k;
+      if(k==='C'){ expr=''; disp.textContent='0'; return; }
+      if(k==='='){
+        try{
+          if(!/^[-0-9+\-*/(). ]+$/.test(expr)) throw 0;
+          const v = Function('"use strict";return ('+expr+')')();
+          disp.textContent = (typeof v==='number' && !isNaN(v)) ? String(+v.toFixed(10)) : 'err';
+          expr = String(v);
+        }catch{ disp.textContent='err'; expr=''; }
+        return;
+      }
+      expr += k; disp.textContent = expr;
+    });
+  });
+})();
+
+/* Initial MathJax pass */
+window.addEventListener('load', ()=> typeset());
+</script>
+</body>
+</html>
